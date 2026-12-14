@@ -32,7 +32,7 @@ const fetchUserComments=(req, res)=>{
     })
 }else if(commentType === 'postComment'){
 
-       Comment.find({commentFromPost: postId})
+       Comment.find({commentFromPost: postId}).populate("commentBy")
     .then((result)=>{
         return res.status(200).json({
             success: true,
@@ -110,5 +110,24 @@ console.log(req.body);
 
 }
 
+const editComment=(req,res)=>{
+    req.user = getUser(req.cookies.uid);
+    const {commentId, text} = req.body;
 
-module.exports = {commentController, fetchUserComments};
+    Comment.updateOne({_id:commentId},{$set:{comment:text}})
+    .then((response)=>{
+        return res.status(201).json({
+            success: true,
+            message: "Comment updated successfully",
+        })
+    }).catch((error)=>{
+        console.error("Error while updating comment in mongodb", error);
+        return res.status(501).json({
+            success:false,
+            error: error
+        })
+    })
+}
+
+
+module.exports = {commentController, fetchUserComments, editComment};

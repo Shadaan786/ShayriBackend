@@ -29,7 +29,7 @@ child.stderr.on("data", (data)=>{
 
 child.on("error", (error)=>{
 
-    console.log("errpr", error.toString())
+    console.log("error", error.toString())
 })
 
 child.on("exit", (code, signal)=>{

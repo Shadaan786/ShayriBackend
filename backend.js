@@ -97,6 +97,14 @@ const {notInterestedPost} = require('./controller/NotInterestedPostController');
 const {albumCoverDelete} = require('./controller/AlbumController');
 const {albumBgCoverDelete} = require('./controller/AlbumController');
 const {getSpecificPost} = require('./controller/UserPostHandler');
+const TokenBucket = require('./RateLimiter/tockenBucket');
+const bucketRefiller = require('./RateLimiter/bucketRefiller');
+const rateLimiter = require('./middleware/rateLimiter');
+const {exportHandler} = require('./controller/ExportHandler');
+const reportDownload = require("./controller/reportDownloadHandler");
+const {getUserExports} = require('./controller/ExportHandler');
+const {changeStreamListener} = require('./changeStream');
+const {reportUser, getReportedUsers, unBlockUser} = require("./controller/ReportUserHander");
 app.use(cors({
      origin: ["http://localhost:5173", "https://shayriclub.vercel.app", "https://shayriclub-apdiw1d49-mohd-shadaans-projects.vercel.app", "http://localhost:3000", "http://localhost:5174", "http://16.192.173.158", "http://alfaz.live"], 
   methods: ["GET", "POST", "PUT", "DELETE"], 
@@ -136,7 +144,7 @@ const startMQ = async()=>{
 // });
 app.use("/api/signup", userRoute);
 console.log("✅ Signup route registered at /signup"); //
-app.use("/api/login", userRoute2);
+app.use("/api/login",rateLimiter, userRoute2);
 console.log("login route registered at /signup/login");
 
 app.use("/streak", stayLoggedIn, streakRoute);
@@ -170,7 +178,10 @@ console.log("Kalam route hit");
 
 
 mongoose.connect("mongodb+srv://CloudUser:Developer7310@cluster0.p095vnk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
-  .then(() => console.log("✅ MongoDB Connected"))
+  .then(() => 
+    {console.log("✅ MongoDB Connected");
+      changeStreamListener(1);
+    })
   .catch(err => console.error("❌ Connection error:", err));
 
 // Creating Schema
@@ -852,10 +863,16 @@ app.get('/api/albumsLive', (req, res)=>{
   console.log("req.query", req.query)
 
   const {limit, page, query} = url.parse(req.url, true).query;
+
+  // const query2 = `'${limit}'`
+  // const lastIndex = query2.length;
+  // if(query2.at(0)=="\"" || query.charAt(lastIndex-1)=="\""){
+  //   const cleanedQuery = 
+  // }
   const userId = url.parse(req.url, true).query.userId
   
 
-  if(query === 'all'){
+  if(query === 'all' || query === '"all"'){
 
     console.log("Hey all")
 
@@ -1430,6 +1447,22 @@ app.post('/api/deletealbumcover', albumCoverDelete);
 app.post('/api/deletealbumbgcover', albumBgCoverDelete);
 
 app.get('/api/userspecificpost',getSpecificPost)
+
+app.get('/api/testratelimiter',rateLimiter,(req,res)=>{
+  return res.json("rate limiter tested successfully");
+})
+
+app.get('/api/downloadreport', reportDownload);
+
+app.post('/api/requestdata',exportHandler);
+
+app.get('/api/exports',getUserExports)
+
+app.post('/api/reportuser', reportUser);
+app.get('/api/reportedusers', getReportedUsers);
+app.post('/api/unblockuser', unBlockUser);
+
+
 
 // sendMail("shadaan.dev@gmail.com")
 module.exports = server
