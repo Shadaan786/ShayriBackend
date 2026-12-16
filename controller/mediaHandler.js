@@ -103,7 +103,7 @@ const mediaHandler=(req, res)=>{
             fileType: 'profilePic',
             payload: {
                 path: profilelPic_path,
-                userId: userId,
+                userId: req.user._id,
 
             }
         })

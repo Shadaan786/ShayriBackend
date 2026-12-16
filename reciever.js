@@ -18,6 +18,8 @@ const { response } = require('express');
 const archiver = require('./archiver');
 const ExportData = require('./models/Exportdata');
 const getMs = require('./utilities/dateToMs');
+const UserSession = require('./models/UserSession');
+const UaParser = require('ua-parser-js');
 let queue2;
 
 const reciever = async (makeSure) => {
@@ -504,6 +506,26 @@ const reciever = async (makeSure) => {
 
       }
       generatingUserReport();
+    } else if (data_final.jobType === 'userSessionStoring'){
+
+        const check =async()=>{ 
+
+           const parsedInfo = new UaParser(data_final.payload.userAgent);      
+
+        try { 
+           const sessionStored = await UserSession.create({
+                    user: data_final.payload.userId,
+                    deviceType: parsedInfo.getDevice().type,
+                    deviceBrand: parsedInfo.getDevice().vendor,
+                    os: parsedInfo.getOS().name,
+                    browser: parsedInfo.getBrowser().name
+                })
+              }catch(error){
+                console.log("Error while storing user session", error)
+              }
+
+              }
+              check();
     }
 
   }, {

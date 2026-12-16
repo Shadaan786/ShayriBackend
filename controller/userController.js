@@ -14,6 +14,8 @@ const { devLogger } = require("../loggers/devLogger");
 const { gen } = require("../send");
 const { error } = require("console");
 const { message } = require("../firebase");
+const UserSession = require("../models/UserSession");
+const UaParser = require('ua-parser-js');
 
 
 async function handleUserSignup(req, res) {
@@ -284,6 +286,27 @@ async function handleUserLogin(req, res) {
                 });
                 // res.cookie('uid', sessionId)
 
+                // const parsedInfo = new UaParser(req.header);
+                
+
+                // UserSession.create({
+                //     user: user._id,
+                //     deviceType: parsedInfo.getDevice().type,
+                //     deviceBrand: parsedInfo.getDevice().vendor,
+                //     os: parsedInfo.getOS().name,
+                //     browser: parsedInfo.getBrowser().name
+                // })
+
+                // console.log("See ua///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////", req.headers['user-agent'])
+
+                gen({
+                    jobType: 'userSessionStoring',
+                    payload:{
+                        userId: user._id,
+                        userAgent: req.headers['user-agent']
+                    }
+                })
+
                 return res.status(200).json({
                     msg: "User found successfully",
                     success: true
@@ -375,7 +398,7 @@ const handleProfilePicDeletion = (req, res) => {
     const token = req.cookies.uid;
     req.user = getUser(token);
 
-    User.updateOne({ _id: req.user._id }, { $unset: { profilePic: profileLink } })
+    User.updateOne({ _id: req.user._id }, { $unset: { profilePic: 1 } })
         .then((result) => {
             console.log("Profile pic deleted successfully");
             return res.status(201).json({

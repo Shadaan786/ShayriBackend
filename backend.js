@@ -32,7 +32,7 @@ const Streak = require("./models/Streak")
 const { handleSearch } = require("./controller/searchController")
 const { handleCommunity} = require("./controller/CommunityController")
 const Community = require('./models/Community')
-const {commentController} = require('./controller/commentController')  
+const {commentController, editComment} = require('./controller/commentController')  
 const {upload} = require("./middleware/multer");
 const {cloudfareUploader} = require("./utilities/cloudfareUploader")
 const {albumController} = require("./controller/AlbumController")
@@ -105,6 +105,8 @@ const reportDownload = require("./controller/reportDownloadHandler");
 const {getUserExports} = require('./controller/ExportHandler');
 const {changeStreamListener} = require('./changeStream');
 const {reportUser, getReportedUsers, unBlockUser} = require("./controller/ReportUserHander");
+const getUserSessions = require("./controller/userSessionController");
+const reportProblemHandler = require("./controller/ReportProblemHandler");
 app.use(cors({
      origin: ["http://localhost:5173", "https://shayriclub.vercel.app", "https://shayriclub-apdiw1d49-mohd-shadaans-projects.vercel.app", "http://localhost:3000", "http://localhost:5174", "http://16.192.173.158", "http://alfaz.live"], 
   methods: ["GET", "POST", "PUT", "DELETE"], 
@@ -1461,6 +1463,9 @@ app.get('/api/exports',getUserExports)
 app.post('/api/reportuser', reportUser);
 app.get('/api/reportedusers', getReportedUsers);
 app.post('/api/unblockuser', unBlockUser);
+app.post('/api/editcomment', editComment);
+app.get('/api/activesessions', getUserSessions);
+app.post('/api/reportproblem', reportProblemHandler);
 
 
 
