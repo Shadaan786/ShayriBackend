@@ -6,7 +6,7 @@ const registrationHandler =(req, res)=>{
 
     const {email,name} = req.body;
 
-        if(!name || !email){
+        if(!email){
             return res.status(500).json({
                 success: false,
                 message: `Error while registering user: Email is required to register`
