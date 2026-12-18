@@ -110,8 +110,8 @@ const reportProblemHandler = require("./controller/ReportProblemHandler");
 const reportContentHandler = require("./controller/ReportContentHandler");
 const registrationHandler = require("./controller/RegistrationController");
 app.use(cors({
-     origin: ["http://localhost:5173", "https://shayriclub.vercel.app", "https://shayriclub-apdiw1d49-mohd-shadaans-projects.vercel.app", "http://localhost:3000", "http://localhost:5174", "http://16.192.173.158", "http://alfaz.live, https://alfaz.live"], 
-  methods: ["GET", "POST", "PUT", "DELETE"], 
+     origin: ["http://localhost:5173", "https://shayriclub.vercel.app", "https://shayriclub-apdiw1d49-mohd-shadaans-projects.vercel.app", "http://localhost:3000", "http://localhost:5174", "http://16.192.173.158", "http://alfaz.live", "https://alfaz.live"], 
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], 
     credentials: true,     
       allowedHeaders: ['Content-Type', 'Authorization']
 }));
