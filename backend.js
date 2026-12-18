@@ -107,6 +107,8 @@ const {changeStreamListener} = require('./changeStream');
 const {reportUser, getReportedUsers, unBlockUser} = require("./controller/ReportUserHander");
 const getUserSessions = require("./controller/userSessionController");
 const reportProblemHandler = require("./controller/ReportProblemHandler");
+const reportContentHandler = require("./controller/ReportContentHandler");
+const registrationHandler = require("./controller/RegistrationController");
 app.use(cors({
      origin: ["http://localhost:5173", "https://shayriclub.vercel.app", "https://shayriclub-apdiw1d49-mohd-shadaans-projects.vercel.app", "http://localhost:3000", "http://localhost:5174", "http://16.192.173.158", "http://alfaz.live"], 
   methods: ["GET", "POST", "PUT", "DELETE"], 
@@ -1466,6 +1468,8 @@ app.post('/api/unblockuser', unBlockUser);
 app.post('/api/editcomment', editComment);
 app.get('/api/activesessions', getUserSessions);
 app.post('/api/reportproblem', reportProblemHandler);
+app.post('/api/reportcontent', reportContentHandler);
+app.post('/api/registration', rateLimiter, registrationHandler);
 
 
 

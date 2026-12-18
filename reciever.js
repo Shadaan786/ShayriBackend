@@ -526,6 +526,21 @@ const reciever = async (makeSure) => {
 
               }
               check();
+    }else if(data_final.jobType === 'Confirming_registration'){
+
+      let source = fs.readFileSync('./templates/registrationTemplate.html', 'utf-8');
+      let template  = Handlebars.compile(source);
+
+      let data = template({
+        email: data_final.payload.email
+      })
+
+      sendMail(data_final.payload.email, data)
+      .then((response)=>{
+        console.log("Mail sent successfully,", response);
+      }).catch((error)=>{
+        console.log("Error while sending mail", error);
+      })
     }
 
   }, {
