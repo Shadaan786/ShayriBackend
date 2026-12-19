@@ -19,6 +19,7 @@ const sendMail=(reciever, text)=>{
         .then(({token})=>{
         const transport = nodemailer.createTransport({
             service: "gmail",
+            family: 4,
             auth:{
                 type: 'OAUTH2',
                 user: 'alfaz.platform@gmail.com',
