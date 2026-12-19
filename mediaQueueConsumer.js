@@ -18,7 +18,7 @@ const mediaQueueConsumer = async(makeSure2)=>{
     //Queue consumer setup
  if(!makeSure2) return
  
- const connection = await amqp.connect(['amqps://ekvncpnr:MfgNIppn7NWI-01W5Il20tMEUU7O-WKz@fuji.lmq.cloudamqp.com/ekvncpnr']);
+ const connection = await amqp.connect(['amqps://ekvncpnr:bvCnAivIylVjBmx-yMaZMF2EMzWoYlfh@fuji.lmq.cloudamqp.com/ekvncpnr']);
  connection.on('error', error=>{
     console.log("Error while cponnecting to the media queue");
 

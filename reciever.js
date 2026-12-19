@@ -30,14 +30,21 @@ const reciever = async (makeSure) => {
 
 
   // const connection = await amqp.connect(['amqps://ekvncpnr:y0NMR6YFWcGntP2bvWTAKtfCnFkq4fhE@fuji.lmq.cloudamqp.com/ekvncpnr2']);
-  const connection = await amqp.connect(['amqps://ekvncpnr:MfgNIppn7NWI-01W5Il20tMEUU7O-WKz@fuji.lmq.cloudamqp.com/ekvncpnr']);
+  const connection = await amqp.connect(['amqps://ekvncpnr:bvCnAivIylVjBmx-yMaZMF2EMzWoYlfh@fuji.lmq.cloudamqp.com/ekvncpnr']);
 
-  connection.on("error", error => {
+  connection.on('connect',()=>{
+    console.log("Consumer connected successfully to the queu");
+  })
+
+  connection.on("connectFailed", error => {
     console.log("error while connecting ", error)
   })
 
   const channel = await connection.createChannel();
-  channel.on("error", error => {
+  channel.on('connect',()=>{
+    console.log("Channel connected successfully for consumer");
+  })
+  channel.on('error', error => {
     console.log("error while creating channel", error);
   })
   const queue = 'checking';

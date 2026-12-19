@@ -10,7 +10,7 @@ const mediaQueue = async(makeSure2)=>{
 
     if(!makeSure2)return
 
-    connection = amqp.connect(['amqps://ekvncpnr:MfgNIppn7NWI-01W5Il20tMEUU7O-WKz@fuji.lmq.cloudamqp.com/ekvncpnr'])
+    connection = amqp.connect(['amqps://ekvncpnr:bvCnAivIylVjBmx-yMaZMF2EMzWoYlfh@fuji.lmq.cloudamqp.com/ekvncpnr'])
     connection.on('connect', (connected)=>{
         console.log("Connected successfully");
     })
