@@ -535,7 +535,8 @@ const reciever = async (makeSure) => {
               check();
     }else if(data_final.jobType === 'Confirming_registration'){
 
-   const check =async()=>{   let source = fs.readFileSync('./templates/registrationTemplate.html', 'utf-8');
+   const check =async()=>{ 
+      let source = fs.readFileSync('./templates/registrationTemplate.html', 'utf-8');
       let template  = Handlebars.compile(source);
 
       let data = template({
@@ -553,6 +554,7 @@ const reciever = async (makeSure) => {
     console.log("see", see);
   
   }
+  check();
     }
 
   }, {
