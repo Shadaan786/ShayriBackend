@@ -12,6 +12,6 @@ COPY . .
 
 EXPOSE 4000
 
-RUN app get ffmpeg
+RUN apk get ffmpeg
 
 CMD [ "npm", "start", "--", "--host", "0.0.0.0"] 
