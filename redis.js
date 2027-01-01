@@ -1,6 +1,8 @@
 const Redis = require('ioredis') 
+require('dotenv').config();
 
-const redis = new Redis('redis://default:MmWX84jlnshmBobKxvo5eJy0Kr3Piy7G@xerophytic-hobbies-wash-74199.db.redis.io:19228');
+const REDIS_CONNECTION_URL = process.env.REDIS_CONNECTION_URL;
+const redis = new Redis(REDIS_CONNECTION_URL);
 
 redis.on("error", error=>{
     console.log("Error while connecting to redis", error)
